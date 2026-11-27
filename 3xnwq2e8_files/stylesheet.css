@@ -1,0 +1,672 @@
+.ans {
+  border-bottom-color: black;
+  border-bottom-style: solid;
+  border-bottom-width: 0.1em;
+  border-left-color: black;
+  border-left-style: solid;
+  border-left-width: 0.1em;
+  border-right-color: black;
+  border-right-style: solid;
+  border-right-width: 0.1em;
+  border-top-color: black;
+  border-top-style: solid;
+  border-top-width: 0.1em;
+  display: block;
+  margin-bottom: 1.3em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1.3em;
+  text-align: center;
+  width: 5%;
+}
+.ans1 {
+  border-bottom-color: black;
+  border-bottom-style: solid;
+  border-bottom-width: 0.1em;
+  border-left-color: black;
+  border-left-style: solid;
+  border-left-width: 0.1em;
+  border-right-color: black;
+  border-right-style: solid;
+  border-right-width: 0.1em;
+  border-top-color: black;
+  border-top-style: solid;
+  border-top-width: 0.1em;
+  display: block;
+  margin-bottom: 1.3em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1.3em;
+  text-align: center;
+  width: 8%;
+}
+.black {
+  background-color: #000;
+  color: #fff;
+  font-size: 1.29167em;
+  line-height: 1.2;
+  padding-bottom: 0.5em;
+  padding-left: 0.6em;
+  padding-right: 0.5em;
+  padding-top: 0.5em;
+}
+.black1 {
+  background-color: #000;
+  color: #fff;
+  font-size: 1.54839em;
+  line-height: 1.2;
+  padding-bottom: 0.5em;
+  padding-left: 0.6em;
+  padding-right: 0.5em;
+  padding-top: 0.5em;
+}
+.blockquote {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 2.5em;
+  margin-right: 2.5em;
+  margin-top: 0.2em;
+  text-align: left;
+}
+.border {
+  border-bottom-color: black;
+  border-bottom-style: solid;
+  border-bottom-width: 0.1em;
+  border-top-color: black;
+  border-top-style: solid;
+  border-top-width: 0.1em;
+}
+.border1 {
+  border-bottom-color: black;
+  border-bottom-style: solid;
+  border-bottom-width: 0.1em;
+  border-top-color: black;
+  border-top-style: solid;
+  border-top-width: 0.1em;
+  line-height: 1.2;
+}
+.borderapp {
+  border-bottom-color: black;
+  border-bottom-style: solid;
+  border-bottom-width: 0.1em;
+  line-height: 1.2;
+}
+.box {
+  border-bottom-color: black;
+  border-bottom-style: solid;
+  border-bottom-width: 0.1em;
+  border-left-color: black;
+  border-left-style: solid;
+  border-left-width: 0.1em;
+  border-right-color: black;
+  border-right-style: solid;
+  border-right-width: 0.1em;
+  border-top-color: black;
+  border-top-style: solid;
+  border-top-width: 0.1em;
+  margin-left: -0.3em;
+  padding-bottom: 0.6em;
+  padding-left: 0.8em;
+  padding-right: 0.8em;
+  padding-top: 0.9em;
+}
+.bull-list {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0.7em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: -0.6em;
+}
+.calibre {
+  display: block;
+  font-size: 1em;
+  margin-bottom: 0;
+  margin-left: 5pt;
+  margin-right: 5pt;
+  margin-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.calibre1 {
+  display: block;
+}
+.calibre2 {
+  height: 98%;
+  width: 100%;
+}
+.calibre3 {
+  text-decoration: none;
+}
+.calibre4 {
+  height: auto;
+  max-height: 98%;
+  max-width: 100%;
+  width: auto;
+}
+.calibre5 {
+  font-weight: bold;
+}
+.calibre6 {
+  border-bottom-color: currentColor;
+  border-bottom-style: inset;
+  border-bottom-width: 1px;
+  border-left-color: currentColor;
+  border-left-style: inset;
+  border-left-width: 1px;
+  border-right-color: currentColor;
+  border-right-style: inset;
+  border-right-width: 1px;
+  border-top-color: currentColor;
+  border-top-style: inset;
+  border-top-width: 1px;
+  color: gray;
+  display: block;
+  height: 2px;
+  margin-bottom: 0.5em;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0.5em;
+  visibility: hidden;
+}
+.calibre7 {
+  line-height: 1.2;
+  text-decoration: none;
+}
+.calibre8 {
+  font-weight: bold;
+  line-height: 1.2;
+}
+.calibre9 {
+  font-size: 1em;
+  line-height: 1.2;
+}
+.calibre10 {
+  font-style: italic;
+}
+.calibre11 {
+  font-style: italic;
+  line-height: 1.2;
+}
+.calibre12 {
+  font-size: 0.75em;
+}
+.center {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: center;
+}
+.copyright {
+  display: block;
+  margin-bottom: 0.4em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.5em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.exam {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 3em;
+  margin-right: 0;
+  margin-top: 1em;
+}
+.gray {
+  background-color: #808285;
+  color: #FFF;
+  line-height: 1.2;
+  padding-bottom: 0.5em;
+  padding-left: 6em;
+  padding-right: 6em;
+  padding-top: 0.5em;
+}
+.h {
+  color: #000;
+  display: block;
+  font-size: 1.29167em;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 2.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h1 {
+  display: block;
+  font-size: 1em;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1.5em;
+  text-indent: 0.01em;
+}
+.h2 {
+  display: block;
+  font-size: 1em;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1.3em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h2c {
+  color: #000;
+  display: block;
+  font-size: 1.29167em;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.5em;
+  text-align: center;
+}
+.h2c1 {
+  color: #000;
+  display: block;
+  font-size: 1.29167em;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.5em;
+  text-align: center;
+}
+.h2f {
+  color: #000;
+  display: block;
+  font-size: 1.29167em;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 2em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h2f1 {
+  color: #000;
+  display: block;
+  font-size: 1.29167em;
+  line-height: 1.2;
+  margin-bottom: 2em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h3 {
+  display: block;
+  font-size: 1.29167em;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h3c {
+  color: #000;
+  display: block;
+  font-size: 1.29167em;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h3c1 {
+  color: #000;
+  display: block;
+  font-size: 1.29167em;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h3cm {
+  color: #000;
+  display: block;
+  font-size: 1.66667em;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 3em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.h4a {
+  display: block;
+  font-size: 1em;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.5em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.image {
+  display: block;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: center;
+}
+.indent {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 1.2em;
+}
+.indent1 {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-indent: 1.2em;
+}
+.indentm {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 1.1em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 1.2em;
+}
+.indentm1 {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 1.1em;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-align: left;
+  text-indent: 1.2em;
+}
+.indentp {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 1.2em;
+}
+.noindent {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-indent: 0.01em;
+}
+.noindent-ans {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.noindent1 {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.noindent2 {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 4.5em;
+  margin-right: 0;
+  margin-top: 1em;
+}
+.noindent3 {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 1em;
+  margin-right: 0;
+  margin-top: 1em;
+}
+.noindent4 {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.noindentm {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 2em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.noindentp {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.num-ans {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.5em;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-align: left;
+  text-indent: -1em;
+}
+.num-ans1 {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.5em;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-align: left;
+  text-indent: -1.5em;
+}
+.num-left {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.5em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+}
+.num-left1 {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.5em;
+  margin-right: 0;
+  margin-top: 1.5em;
+  text-align: left;
+}
+.num-left2 {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 2em;
+  margin-right: 0;
+  margin-top: 1.5em;
+  text-align: left;
+}
+.num-lefta {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.6em;
+  margin-right: 0;
+  margin-top: 0.01em;
+  text-align: left;
+}
+.num-list {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.5em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: -0.9em;
+}
+.num-list1 {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.6em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+  text-indent: -1.5em;
+}
+.num-lista {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.7em;
+  margin-right: 0;
+  margin-top: 0.7em;
+  text-align: left;
+}
+.num-listb {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 1.8em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+}
+.num-sblist {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 2.5em;
+  margin-right: 0;
+  margin-top: 0.6em;
+  text-align: left;
+  text-indent: -0.9em;
+}
+.right {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: right;
+}
+.timage {
+  display: block;
+  margin-bottom: 1.3em;
+  margin-left: 4.5em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+}
+.timage1 {
+  display: block;
+  margin-bottom: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: -0.7em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.toc {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 3.5em;
+  margin-right: 0;
+  margin-top: 0.1em;
+  text-align: left;
+}
+.toc-bm {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 3em;
+  margin-right: 0;
+  margin-top: 1em;
+  text-align: left;
+}
+.toc-chap {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 6.5em;
+  margin-right: 0;
+  margin-top: 1.3em;
+  text-align: left;
+  text-indent: -3.3em;
+}
+.toc-chap1 {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 6.3em;
+  margin-right: 0;
+  margin-top: 1.3em;
+  text-align: left;
+  text-indent: -3.5em;
+}
+.toc-part {
+  display: block;
+  margin-bottom: 0.1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 2em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.toc-subchap {
+  display: block;
+  margin-bottom: 0.2em;
+  margin-left: 7.5em;
+  margin-right: 0;
+  margin-top: 0.2em;
+  text-align: left;
+  text-indent: -1.1em;
+}
+.ubung {
+  display: block;
+  margin-bottom: 1.2em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 3em;
+  text-align: left;
+  text-indent: 0.01em;
+}
+.underline {
+  line-height: 1.2;
+  text-decoration: underline;
+}

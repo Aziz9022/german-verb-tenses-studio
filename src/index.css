@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-font-size-px: 16px;
+  --app-line-height: 1.65;
+  --reader-scale: 1;
+}
+
+html {
+  font-size: var(--app-font-size-px);
+  line-height: var(--app-line-height);
+}
+
+body {
+  font-size: 1rem;
+  line-height: var(--app-line-height);
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+/* Scoped styles for the original Calibre textbook HTML inside TextbookReader */
+.textbook-reader-surface {
+  background-color: #fdfbf5;
+  color: #1e293b;
+  font-size: 1rem;
+  line-height: var(--app-line-height);
+}
+
+.textbook-reader-surface .calibre,
+.textbook-reader-surface .calibreEbookContent {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 1rem !important;
+}
+
+.textbook-reader-surface .calibreMeta,
+.textbook-reader-surface .calibreToc,
+.textbook-reader-surface .calibreEbNavTop,
+.textbook-reader-surface .calibreEbNav {
+  display: none !important;
+}
+
+.textbook-reader-surface p,
+.textbook-reader-surface li,
+.textbook-reader-surface div {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.textbook-reader-surface h2,
+.textbook-reader-surface h3,
+.textbook-reader-surface h4,
+.textbook-reader-surface h5 {
+  line-height: 1.35 !important;
+  overflow-wrap: break-word;
+}
+
+.textbook-reader-surface .h {
+  font-size: 1.45rem !important;
+  margin: 0.75rem 0 1.25rem !important;
+}
+
+.textbook-reader-surface .h3cm {
+  font-size: 1.55rem !important;
+  margin: 0.5rem 0 1.5rem !important;
+}
+
+.textbook-reader-surface .h3c,
+.textbook-reader-surface .h3c1,
+.textbook-reader-surface .h2f,
+.textbook-reader-surface .h2f1 {
+  font-size: 1.25rem !important;
+  margin: 0.75rem 0 1rem !important;
+}
+
+.textbook-reader-surface .h1,
+.textbook-reader-surface .h2,
+.textbook-reader-surface .h4a {
+  font-size: 1.1rem !important;
+  margin: 1.35rem 0 0.65rem !important;
+}
+
+.textbook-reader-surface .gray {
+  display: inline-block;
+  padding: 0.35rem 1.5rem !important;
+  border-radius: 0.375rem;
+}
+
+.textbook-reader-surface .black,
+.textbook-reader-surface .black1 {
+  display: inline-block;
+  font-size: 1.05rem !important;
+  padding: 0.25rem 0.65rem !important;
+  border-radius: 0.25rem;
+}
+
+.textbook-reader-surface .box {
+  display: inline-block;
+  margin-left: 0.25rem !important;
+  padding: 0.25rem 0.65rem !important;
+  border-radius: 0.25rem;
+}
+
+.textbook-reader-surface .ans,
+.textbook-reader-surface .ans1 {
+  width: auto !important;
+  min-width: 3.5rem;
+  display: inline-block !important;
+  padding: 0.2rem 0.75rem !important;
+  margin: 1.25rem 0 0.5rem !important;
+  border-radius: 0.25rem;
+  background-color: #f1f5f9;
+}
+
+.textbook-reader-surface .timage,
+.textbook-reader-surface .exam,
+.textbook-reader-surface .indentp,
+.textbook-reader-surface .noindentp,
+.textbook-reader-surface .image {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow-x: auto;
+}
+
+.textbook-reader-surface .toc,
+.textbook-reader-surface .toc-chap,
+.textbook-reader-surface .toc-chap1,
+.textbook-reader-surface .toc-subchap,
+.textbook-reader-surface .toc-bm {
+  margin-left: 0 !important;
+  text-indent: 0 !important;
+  padding-left: 0.5rem;
+}
+
+.textbook-reader-surface .toc-subchap {
+  padding-left: 1.75rem;
+}
+
+.textbook-reader-surface .num-list,
+.textbook-reader-surface .num-list1,
+.textbook-reader-surface .num-ans,
+.textbook-reader-surface .num-ans1 {
+  margin-left: 1.5rem !important;
+  margin-top: 0.6rem !important;
+  margin-bottom: 0.6rem !important;
+}
+
+/* Scale textbook raster table/example GIFs proportionally while preventing overflow */
+.textbook-reader-surface img[src*="t0"],
+.textbook-reader-surface img[src*="ex0"],
+.textbook-reader-surface img[src*="title.gif"] {
+  height: auto !important;
+  max-width: 100% !important;
+  border-radius: 0.375rem;
+  border: 1px solid #e2e8f0;
+  padding: 0.35rem;
+  background-color: #ffffff;
+  zoom: var(--reader-scale);
+}
+
+/* Blank fill-in-the-blank line GIFs */
+.textbook-reader-surface img[src*="line"] {
+  display: inline-block !important;
+  vertical-align: baseline;
+  max-width: 65% !important;
+  height: auto !important;
+}
+
+/* Inline answer-key links look like interactive chips */
+.textbook-reader-surface a[href*="ch29_answer"] {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  background-color: #eff6ff;
+}
+
+.textbook-reader-surface a[href*="ch29_answer"]:hover {
+  background-color: #dbeafe;
+}
+
+.textbook-reader-surface a[href^="ch"] {
+  color: #1d4ed8;
+}
+
+/* Highlight scrolled target anchor */
+.textbook-reader-surface .reader-anchor-highlight {
+  background-color: #fef08a !important;
+  outline: 2px solid #eab308;
+  border-radius: 0.25rem;
+  padding: 0.15rem 0.35rem;
+}
