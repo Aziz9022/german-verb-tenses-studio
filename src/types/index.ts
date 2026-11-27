@@ -195,8 +195,10 @@ export interface UserNote {
 }
 
 export type FontPresetId = 'small' | 'default' | 'large' | 'xlarge' | 'xxlarge';
+export type ThemeMode = 'light' | 'dark' | 'system';
 
 export interface UserSettings {
+  theme: ThemeMode;
   fontSizePx: number;
   lineSpacing: 'comfortable' | 'relaxed';
   speechRate: number;

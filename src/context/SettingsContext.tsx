@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../lib/db';
-import type { FontPresetId, UserSettings } from '../types';
+import type { FontPresetId, ThemeMode, UserSettings } from '../types';
 
 export interface FontPreset {
   id: FontPresetId;
@@ -18,8 +18,11 @@ export const FONT_PRESETS: FontPreset[] = [
 
 interface SettingsContextValue {
   settings: UserSettings;
+  isDark: boolean;
   isLoaded: boolean;
   updateSettings: (patch: Partial<UserSettings>) => void;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   setFontSizePx: (px: number) => void;
   resetFontSize: () => void;
   activePresetLabel: string;
@@ -27,17 +30,27 @@ interface SettingsContextValue {
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
 
-function applyDocumentTypography(settings: UserSettings): void {
+function resolveIsDark(theme: ThemeMode): boolean {
+  if (theme === 'dark') return true;
+  if (theme === 'light') return false;
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+}
+
+function applyDocumentPreferences(settings: UserSettings): void {
   const clamped = Math.min(28, Math.max(13, Math.round(settings.fontSizePx)));
   const readerScale = Number((clamped / 16).toFixed(2));
   const root = document.documentElement;
   root.style.setProperty('--app-font-size-px', `${clamped}px`);
   root.style.setProperty('--app-line-height', settings.lineSpacing === 'relaxed' ? '1.8' : '1.6');
   root.style.setProperty('--reader-scale', String(Math.min(1.55, Math.max(0.85, readerScale))));
+  root.classList.toggle('dark', resolveIsDark(settings.theme));
 }
 
 export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
+  const [systemDark, setSystemDark] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches,
+  );
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -45,7 +58,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     loadSettings().then((loaded) => {
       if (!active) return;
       setSettings(loaded);
-      applyDocumentTypography(loaded);
+      applyDocumentPreferences(loaded);
       setIsLoaded(true);
     });
     return () => {
@@ -54,14 +67,33 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   useEffect(() => {
-    applyDocumentTypography(settings);
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const handler = (e: MediaQueryListEvent) => setSystemDark(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  useEffect(() => {
+    applyDocumentPreferences(settings);
     if (isLoaded) {
       saveSettings(settings);
     }
-  }, [settings, isLoaded]);
+  }, [settings, systemDark, isLoaded]);
 
   const updateSettings = (patch: Partial<UserSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
+  };
+
+  const setTheme = (theme: ThemeMode) => {
+    setSettings((prev) => ({ ...prev, theme }));
+  };
+
+  const toggleTheme = () => {
+    setSettings((prev) => ({
+      ...prev,
+      theme: resolveIsDark(prev.theme) ? 'light' : 'dark',
+    }));
   };
 
   const setFontSizePx = (px: number) => {
@@ -73,6 +105,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setSettings((prev) => ({ ...prev, fontSizePx: DEFAULT_SETTINGS.fontSizePx }));
   };
 
+  const isDark = settings.theme === 'dark' || (settings.theme === 'system' && systemDark);
   const matchingPreset = FONT_PRESETS.find((p) => p.px === settings.fontSizePx);
   const activePresetLabel = matchingPreset ? matchingPreset.label : `${settings.fontSizePx}px`;
 
@@ -80,8 +113,11 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     <SettingsContext.Provider
       value={{
         settings,
+        isDark,
         isLoaded,
         updateSettings,
+        setTheme,
+        toggleTheme,
         setFontSizePx,
         resetFontSize,
         activePresetLabel,

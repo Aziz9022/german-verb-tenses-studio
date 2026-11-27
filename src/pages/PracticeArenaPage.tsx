@@ -139,13 +139,13 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
   return (
     <div className="space-y-5">
       {/* Filter Bar */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="practice-unit-filter"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1"
               >
                 Topic / Filter
               </label>
@@ -153,7 +153,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                 id="practice-unit-filter"
                 value={unitFilter}
                 onChange={(e) => handleChangeFilter(e.target.value, typeFilter)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-900 dark:text-slate-100"
               >
                 <option value="all">All Available Units ({PRACTICE_QUESTIONS.length})</option>
                 <option value="mistakes">
@@ -172,7 +172,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
             <div>
               <label
                 htmlFor="practice-type-filter"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1"
               >
                 Exercise Mode
               </label>
@@ -182,7 +182,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                 onChange={(e) =>
                   handleChangeFilter(unitFilter, e.target.value as 'all' | ExerciseType)
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-900 dark:text-slate-100"
               >
                 {TYPE_FILTERS.map((tf) => (
                   <option key={tf.id} value={tf.id}>
@@ -193,7 +193,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 shrink-0">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400 shrink-0">
             <Dumbbell className="h-4 w-4 text-emerald-600" />
             <span>
               {filteredQuestions.length > 0
@@ -206,8 +206,8 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
 
       {/* Active Question Card */}
       {!activeQuestion ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm space-y-3">
-          <p className="text-base font-semibold text-slate-800">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center shadow-sm space-y-3">
+          <p className="text-base font-semibold text-slate-800 dark:text-slate-200">
             {unitFilter === 'mistakes'
               ? 'You have no unresolved mistakes right now!'
               : 'No questions match the selected filter combination.'}
@@ -221,18 +221,18 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
           </button>
         </div>
       ) : (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 space-y-5">
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6 space-y-5">
           {/* Metadata Row */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-semibold text-blue-800">
+              <span className="rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2.5 py-0.5 text-xs font-semibold text-blue-800 dark:text-blue-300">
                 {activeQuestion.unitLabel}
               </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 capitalize">
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300 capitalize">
                 {activeQuestion.type.replace('-', ' ')} · {activeQuestion.tense}
               </span>
               {activeQuestion.textbookRef && (
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {activeQuestion.textbookRef}
                 </span>
               )}
@@ -242,17 +242,17 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
 
           {/* Prompt */}
           <div className="space-y-2">
-            <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 sm:text-xl">
               {activeQuestion.prompt}
             </h2>
             {activeQuestion.cue && (
-              <p className="text-sm text-slate-600">Hint: {activeQuestion.cue}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Hint: {activeQuestion.cue}</p>
             )}
             {(activeQuestion.beforeBlank !== undefined ||
               activeQuestion.afterBlank !== undefined) && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-base font-medium text-slate-900">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-4 text-base font-medium text-slate-900 dark:text-slate-100">
                 {activeQuestion.beforeBlank}
-                <span className="mx-1 inline-block min-w-[5rem] border-b-2 border-blue-500 px-2 text-center font-bold text-blue-800">
+                <span className="mx-1 inline-block min-w-[5rem] border-b-2 border-blue-500 px-2 text-center font-bold text-blue-800 dark:text-blue-300">
                   {submittedResult ? submittedResult.submittedText : userInput || '____'}
                 </span>
                 {activeQuestion.afterBlank}
@@ -266,10 +266,10 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
               {activeQuestion.choices.map((choice) => {
                 const chosen = submittedResult?.submittedText === choice;
                 const isAnswer = activeQuestion.acceptedAnswers.includes(choice);
-                let style = 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50';
+                let style = 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800';
                 if (submittedResult) {
-                  if (isAnswer) style = 'border-emerald-500 bg-emerald-50 text-emerald-900';
-                  else if (chosen) style = 'border-red-400 bg-red-50 text-red-900';
+                  if (isAnswer) style = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200';
+                  else if (chosen) style = 'border-red-400 dark:border-red-700 bg-red-50 dark:bg-red-950/50 text-red-900 dark:text-red-200';
                 }
                 return (
                   <button
@@ -289,7 +289,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
               {/* Clickable Word Tiles for Sentence Builder */}
               {activeQuestion.type === 'sentence-builder' && activeQuestion.wordBank && (
                 <div className="space-y-3">
-                  <div className="min-h-[3rem] rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 flex flex-wrap gap-2 items-center">
+                  <div className="min-h-[3rem] rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-3 flex flex-wrap gap-2 items-center">
                     {selectedTiles.length === 0 ? (
                       <span className="text-xs text-slate-400">
                         Click word tiles below in German word order (or type directly below)…
@@ -300,7 +300,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                           key={`${tileIdx}-${pos}`}
                           type="button"
                           onClick={() => toggleTile(tileIdx)}
-                          className="rounded-lg border border-blue-300 bg-blue-100 px-3 py-1.5 text-sm font-semibold text-blue-900"
+                          className="rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-100 dark:bg-blue-900/60 px-3 py-1.5 text-sm font-semibold text-blue-900 dark:text-blue-200"
                         >
                           {activeQuestion.wordBank?.[tileIdx]}
                         </button>
@@ -319,8 +319,8 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                           onClick={() => toggleTile(idx)}
                           className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
                             used
-                              ? 'border-slate-200 bg-slate-100 text-slate-400'
-                              : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                              ? 'border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-slate-400'
+                              : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           {word}
@@ -342,7 +342,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                       ? 'Optional: type full sentence directly…'
                       : 'Type your answer in German…'
                   }
-                  className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-50"
+                  className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-base focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-50"
                 />
                 <div className="flex gap-1.5 shrink-0">
                   {['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map((ch) => (
@@ -351,7 +351,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                       type="button"
                       disabled={!!submittedResult}
                       onClick={() => insertSpecialChar(ch)}
-                      className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200 disabled:opacity-40"
+                      className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-2 text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40"
                     >
                       {ch}
                     </button>
@@ -372,7 +372,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                     <button
                       type="button"
                       onClick={() => setSelectedTiles([])}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       Clear Tiles
@@ -388,8 +388,8 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
             <div
               className={`rounded-xl border p-4 space-y-2.5 ${
                 submittedResult.isCorrect
-                  ? 'border-emerald-300 bg-emerald-50/70'
-                  : 'border-red-300 bg-red-50/70'
+                  ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/40'
+                  : 'border-red-300 dark:border-red-800 bg-red-50/70 dark:bg-red-950/40'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -401,7 +401,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                   )}
                   <span
                     className={`text-base font-bold ${
-                      submittedResult.isCorrect ? 'text-emerald-900' : 'text-red-900'
+                      submittedResult.isCorrect ? 'text-emerald-900 dark:text-emerald-200' : 'text-red-900 dark:text-red-200'
                     }`}
                   >
                     {submittedResult.isCorrect ? 'Correct!' : 'Not quite — let’s check why'}
@@ -411,20 +411,20 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
               </div>
 
               {submittedResult.capitalizationNote && (
-                <p className="text-xs font-semibold text-amber-800">
+                <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
                   {submittedResult.capitalizationNote}
                 </p>
               )}
 
-              <div className="text-sm text-slate-900">
+              <div className="text-sm text-slate-900 dark:text-slate-100">
                 <strong>Accepted Answer(s):</strong>{' '}
-                <span className="font-semibold text-emerald-900">
+                <span className="font-semibold text-emerald-900 dark:text-emerald-200">
                   {activeQuestion.acceptedAnswers.join('  |  ')}
                 </span>
               </div>
 
-              <p className="text-sm text-slate-800">{activeQuestion.explanation}</p>
-              <p className="text-xs font-semibold text-blue-800">
+              <p className="text-sm text-slate-800 dark:text-slate-200">{activeQuestion.explanation}</p>
+              <p className="text-xs font-semibold text-blue-800 dark:text-blue-300">
                 Rule: {activeQuestion.grammarTip}
               </p>
 
@@ -432,7 +432,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 dark:hover:bg-blue-500"
                 >
                   Next Question
                   <ArrowRight className="h-4 w-4" />
@@ -440,7 +440,7 @@ export const PracticeArenaPage: React.FC<PracticeArenaPageProps> = ({ initialFil
                 <button
                   type="button"
                   onClick={resetCurrentItem}
-                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   Try Again
                 </button>

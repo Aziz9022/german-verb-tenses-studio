@@ -19,9 +19,9 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({ text, label, className
       onClick={() => speakGerman(text, settings.speechRate)}
       title={`Listen to pronunciation: ${text}`}
       aria-label={`Pronounce ${text}`}
-      className={`inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`}
+      className={`inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`}
     >
-      <Volume2 className="h-3.5 w-3.5 shrink-0 text-blue-600" />
+      <Volume2 className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
       {label && <span>{label}</span>}
     </button>
   );

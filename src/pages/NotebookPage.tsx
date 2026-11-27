@@ -48,14 +48,14 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
   return (
     <div className="space-y-6">
       {/* Section 1: Mistake Tracking & Targeted Revision */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 space-y-4">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
               <AlertTriangle className="h-5 w-5 text-amber-600" />
               Mistake Tracker &amp; Weaknesses ({openMistakes.length} open)
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Questions you miss in Practice Arena or Conjugation Lab appear here until you
               answer them correctly or mark them resolved.
             </p>
@@ -73,7 +73,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
         </div>
 
         {openMistakes.length === 0 ? (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             No unresolved mistakes right now. Great job!
           </p>
         ) : (
@@ -81,34 +81,34 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
             {openMistakes.map((m) => (
               <div
                 key={m.questionId}
-                className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/40 p-4"
+                className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30 p-4"
               >
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-900">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-900 dark:text-amber-200">
                     <span>{m.unitLabel}</span>
                     <span>· Missed {m.mistakeCount}×</span>
                   </div>
-                  <div className="text-sm font-bold text-slate-900">{m.prompt}</div>
-                  <div className="text-xs text-slate-700">
+                  <div className="text-sm font-bold text-slate-900 dark:text-slate-100">{m.prompt}</div>
+                  <div className="text-xs text-slate-700 dark:text-slate-300">
                     Your last answer:{' '}
-                    <span className="line-through text-red-700">{m.lastWrongAnswer}</span> ·
+                    <span className="line-through text-red-700 dark:text-red-400">{m.lastWrongAnswer}</span> ·
                     Correct:{' '}
-                    <strong className="text-emerald-800">{m.correctAnswers.join(' / ')}</strong>
+                    <strong className="text-emerald-800 dark:text-emerald-300">{m.correctAnswers.join(' / ')}</strong>
                   </div>
-                  <p className="text-xs text-slate-600">{m.explanation}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{m.explanation}</p>
                 </div>
                 <div className="flex flex-wrap gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => onNavigate('learn', m.unitId)}
-                    className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                   >
                     Review Lesson
                   </button>
                   <button
                     type="button"
                     onClick={() => resolveMistake(m.questionId)}
-                    className="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                    className="inline-flex items-center gap-1 rounded-md border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Resolve
@@ -121,8 +121,8 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Section 2: Personal Learning Notebook */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 space-y-4">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6 space-y-4">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
           <FileText className="h-5 w-5 text-emerald-600" />
           Personal Study Notebook ({progress.notes.length})
         </h2>
@@ -131,7 +131,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
           <select
             value={unitId}
             onChange={(e) => setUnitId(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
           >
             {LEARNING_UNITS.map((u) => (
               <option key={u.id} value={u.id}>
@@ -144,14 +144,14 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Note title…"
-            className="sm:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="sm:col-span-2 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm"
           />
           <textarea
             rows={3}
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write grammar reminders, tricky examples, or personal summaries…"
-            className="sm:col-span-3 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="sm:col-span-3 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm"
           />
           <div className="sm:col-span-3 flex flex-wrap gap-2">
             <button
@@ -169,7 +169,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
                   setTitle('');
                   setContent('');
                 }}
-                className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
                 Cancel Edit
               </button>
@@ -182,22 +182,22 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
             {progress.notes.map((note) => (
               <article
                 key={note.id}
-                className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
+                className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-4"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-blue-700">
+                  <div className="text-xs font-semibold text-blue-700 dark:text-blue-400">
                     {LEARNING_UNITS.find((u) => u.id === note.unitId)?.title || note.unitId} ·{' '}
                     {new Date(note.updatedAt).toLocaleDateString()}
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900">{note.title}</h3>
-                  <p className="mt-1 text-sm text-slate-700 whitespace-pre-wrap">{note.content}</p>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">{note.title}</h3>
+                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{note.content}</p>
                 </div>
                 <div className="flex gap-1 shrink-0">
                   <button
                     type="button"
                     onClick={() => startEdit(note)}
                     aria-label="Edit note"
-                    className="rounded-md p-1.5 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
+                    className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900"
                   >
                     <Pencil className="h-4 w-4" />
                   </button>
@@ -217,39 +217,39 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Section 3: Practice & Assessment History */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 space-y-3">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6 space-y-3">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
           <History className="h-5 w-5 text-blue-600" />
           Attempt &amp; Assessment History ({progress.attempts.length})
         </h2>
         {progress.attempts.length === 0 ? (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             No practice or conjugation attempts recorded yet.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="px-3 py-2 font-bold text-slate-900">Status</th>
-                  <th className="px-3 py-2 font-bold text-slate-900">Prompt</th>
-                  <th className="px-3 py-2 font-bold text-slate-900">Your Answer</th>
-                  <th className="px-3 py-2 font-bold text-slate-900">Accepted</th>
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+                  <th className="px-3 py-2 font-bold text-slate-900 dark:text-slate-100">Status</th>
+                  <th className="px-3 py-2 font-bold text-slate-900 dark:text-slate-100">Prompt</th>
+                  <th className="px-3 py-2 font-bold text-slate-900 dark:text-slate-100">Your Answer</th>
+                  <th className="px-3 py-2 font-bold text-slate-900 dark:text-slate-100">Accepted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {progress.attempts.slice(0, 25).map((att) => (
-                  <tr key={att.id} className="hover:bg-slate-50">
+                  <tr key={att.id} className="hover:bg-slate-50 dark:hover:bg-slate-800">
                     <td className="px-3 py-2 font-semibold">
                       {att.isCorrect ? (
-                        <span className="text-emerald-700">Correct</span>
+                        <span className="text-emerald-700 dark:text-emerald-400">Correct</span>
                       ) : (
-                        <span className="text-red-700">Missed</span>
+                        <span className="text-red-700 dark:text-red-400">Missed</span>
                       )}
                     </td>
-                    <td className="px-3 py-2 text-slate-800">{att.prompt}</td>
-                    <td className="px-3 py-2 font-medium text-slate-900">{att.userAnswer}</td>
-                    <td className="px-3 py-2 text-slate-600">{att.acceptedAnswers.join(' / ')}</td>
+                    <td className="px-3 py-2 text-slate-800 dark:text-slate-200">{att.prompt}</td>
+                    <td className="px-3 py-2 font-medium text-slate-900 dark:text-slate-100">{att.userAnswer}</td>
+                    <td className="px-3 py-2 text-slate-600 dark:text-slate-400">{att.acceptedAnswers.join(' / ')}</td>
                   </tr>
                 ))}
               </tbody>

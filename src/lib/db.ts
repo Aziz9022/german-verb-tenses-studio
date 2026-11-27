@@ -8,6 +8,7 @@ const SETTINGS_KEY = 'user_settings';
 const PROGRESS_KEY = 'user_progress';
 
 export const DEFAULT_SETTINGS: UserSettings = {
+  theme: 'light',
   fontSizePx: 16,
   lineSpacing: 'comfortable',
   speechRate: 0.9,

@@ -21,6 +21,18 @@ body {
   overflow-x: hidden;
 }
 
+html.dark body {
+  background-color: #020617;
+  color: #f1f5f9;
+}
+
+/* Warm low-glare reading paper in dark mode so textbook dark-ink transparent GIFs stay crisp */
+html.dark .textbook-reader-surface {
+  background-color: #ede7d6;
+  color: #1e293b;
+  border-color: #475569;
+}
+
 /* Scoped styles for the original Calibre textbook HTML inside TextbookReader */
 .textbook-reader-surface {
   background-color: #fdfbf5;
